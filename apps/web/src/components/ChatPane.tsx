@@ -220,11 +220,13 @@ export function ChatPane({
                     <div className="text-sm text-slate-200 space-y-1.5">
                       {msg.content ? (
                         renderWithCitations(msg.content, msg.citations, onSelectCitation)
-                      ) : (
+                      ) : streaming ? (
                         <span className="inline-flex items-center gap-2 text-xs text-slate-400">
                           <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-400" />
                           正在检索并生成溯源回答...
                         </span>
+                      ) : (
+                        <span className="text-xs text-slate-500">（未收到回复内容）</span>
                       )}
                     </div>
 

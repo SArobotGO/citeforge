@@ -356,7 +356,26 @@ export default function HomePage() {
       );
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
-        notify(err instanceof Error ? err.message : "流式问答出错");
+        const errMsg =
+          err instanceof Error && err.message && err.message !== "Failed to fetch"
+            ? err.message
+            : "无法连接到后端 API 服务（请确认 FastAPI 8000 端口正在运行）";
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantTmpId && !m.content
+              ? { ...m, content: `⚠️ 请求失败：${errMsg}` }
+              : m
+          )
+        );
+        notify(errMsg);
+      } else {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantTmpId && !m.content
+              ? { ...m, content: "（已手动停止生成）" }
+              : m
+          )
+        );
       }
     } finally {
       setStreaming(false);
