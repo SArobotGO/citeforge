@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite+aiosqlite:///./data/citeforge.db"
     upload_dir: str = "./data/uploads"
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
-    cors_origin_regex: str = r"https://.*\.vercel\.app"
+    cors_origin_regex: str = r"https://.*\.(vercel\.app|onrender\.com)"
 
     # LLM & Embedding configuration ("local" | "ollama" | "openai" | "auto")
     llm_provider: str = "local"

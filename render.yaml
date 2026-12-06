@@ -15,4 +15,18 @@ services:
       - key: CITEFORGE_LLM_PROVIDER
         value: local
       - key: CITEFORGE_CORS_ORIGIN_REGEX
-        value: https://.*\.vercel\.app
+        value: https://.*\.(vercel\.app|onrender\.com)
+
+  - type: web
+    name: citeforge-web
+    runtime: static
+    rootDir: apps/web
+    buildCommand: npm install -g pnpm@11.7.0 && pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: out
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: STATIC_EXPORT
+        value: "true"
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: https://citeforge-api.onrender.com
