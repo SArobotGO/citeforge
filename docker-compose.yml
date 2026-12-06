@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      CITEFORGE_SECRET_KEY: ${CITEFORGE_SECRET_KEY:-dev-secret-key-change-in-production}
+      CITEFORGE_DATABASE_URL: ${CITEFORGE_DATABASE_URL:-sqlite+aiosqlite:///./data/citeforge.db}
+      CITEFORGE_UPLOAD_DIR: /app/data/uploads
+      CITEFORGE_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      CITEFORGE_LLM_PROVIDER: ${CITEFORGE_LLM_PROVIDER:-local}
+      CITEFORGE_OPENAI_BASE_URL: ${CITEFORGE_OPENAI_BASE_URL:-https://api.openai.com/v1}
+      CITEFORGE_OPENAI_API_KEY: ${CITEFORGE_OPENAI_API_KEY:-}
+      CITEFORGE_OPENAI_MODEL: ${CITEFORGE_OPENAI_MODEL:-gpt-4o-mini}
+      CITEFORGE_OLLAMA_BASE_URL: ${CITEFORGE_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      CITEFORGE_OLLAMA_MODEL: ${CITEFORGE_OLLAMA_MODEL:-qwen2.5:7b}
+    volumes:
+      - citeforge_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  citeforge_data:
