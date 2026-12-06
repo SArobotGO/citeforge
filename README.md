@@ -1,5 +1,7 @@
 # CiteForge
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-citeforge--web.onrender.com-6366f1?logo=render)](https://citeforge-web.onrender.com)
+[![API Docs](https://img.shields.io/badge/API%20Docs-Swagger%20UI-009688?logo=fastapi)](https://citeforge-api.onrender.com/docs)
 [![CI](https://github.com/SArobotGO/citeforge/actions/workflows/ci.yml/badge.svg)](https://github.com/SArobotGO/citeforge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](LICENSE)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
@@ -9,6 +11,10 @@
 > **Local-First Citation-Grounded Hybrid RAG Knowledge Base & SM-2 Study Workbench**
 >
 > 本地优先的可溯源混合检索知识库与 SM-2 主动学习工作台 —— 基于 **Next.js (TypeScript) + FastAPI + SQLAlchemy 2.0 (Async)** 构建的生产级 AI 全栈实战项目。
+>
+> - **在线体验（免注册一键演示）**：[https://citeforge-web.onrender.com](https://citeforge-web.onrender.com)
+> - **在线 Swagger API 文档**：[https://citeforge-api.onrender.com/docs](https://citeforge-api.onrender.com/docs)
+> - *提示：后端部署在 Render 免费实例上，长时间无人访问后首次点击可能需等待 30–50 秒冷启动唤醒。*
 
 ---
 
