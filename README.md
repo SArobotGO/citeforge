@@ -12,6 +12,31 @@
 
 ---
 
+## 界面实拍 (Live Screenshots)
+
+### 1. SSE 流式溯源问答 + BM25 / 向量 / RRF 检索透视面板
+![CiteForge Chat and Hybrid RRF Retrieval Inspector](docs/screenshots/01-chat-retrieval-inspector.png)
+
+### 2. 点击 `[1]` 角标联动右侧原文阅读器精准高亮
+![CiteForge Click-to-Highlight Source Reader](docs/screenshots/02-source-highlight.png)
+
+### 3. SM-2 间隔重复闪卡 + 源码出处定位
+![CiteForge SM-2 Spaced Repetition Flashcards](docs/screenshots/03-sm2-flashcards.png)
+
+---
+
+## 一键公网免费部署 (Free Cloud Deploy)
+
+1. **部署 FastAPI 后端（Render Free Tier）**：点击下方按钮自动识别 [render.yaml](render.yaml) 部署，获得后端地址（如 `https://citeforge-api.onrender.com`）。
+
+   [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/SArobotGO/citeforge)
+
+2. **部署 Next.js 前端（Vercel Hobby Free）**：点击下方按钮导入 `apps/web`，在环境变量 `NEXT_PUBLIC_API_BASE_URL` 填入上一步的 Render 后端地址即可上线。
+
+   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSArobotGO%2Fciteforge&root-directory=apps%2Fweb&env=NEXT_PUBLIC_API_BASE_URL&envDescription=URL%20of%20your%20deployed%20CiteForge%20FastAPI%20backend%20(e.g.%20https%3A%2F%2Fciteforge-api.onrender.com))
+
+---
+
 ## 核心特性 (Key Features)
 
 1. **双路混合检索 + RRF 融合透视 (Hybrid Search & Retrieval Inspector)**
